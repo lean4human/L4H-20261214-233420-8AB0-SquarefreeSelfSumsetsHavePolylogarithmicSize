@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若将排印符号 ⊂ 读为真子集，则 N≥2 时整段因含 2 且 2+2=4 已被平方自由条件排除。",
+      "clause": "integer-interval",
+      "conclusion": "全部可行的 A 由区间内的 Finset ℕ 表示，每个 Finset 对应唯一的数学子集。",
+      "definitions": "原刊列出整数集合 {1,2,…,N}。Lean 用自然数有限集 Finset.Icc 1 N 表示该闭区间。",
+      "dependencies": "冻结稿第 17、43 行及 Target.lean 第 4–6 行。使用 Finset.Icc 的自然数闭区间。",
+      "hypotheses": "A 的每个元素至少为 1 且至多为 N。正端点本身满足区间条件。",
+      "nonvacuity": "对每个 N≥1，{1} 是一个区间内的可行集，其唯一和为平方自由数 2。",
+      "quantifiers": "对每个正整数 N，极值函数逐一考虑该区间里的每个有限子集 A。",
+      "scope_and_credit": "ErSa87 印刷第 117 页第 1 节开头及定理 2。Erdős 与 Sárközy 提出了该极值问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "{2} 的和集中含 4，故不合格。只检查不同元素时会错误接纳这个单元素集。",
+      "clause": "squarefree-self-sums",
+      "conclusion": "逐对检查 Squarefree 与检查和集每个元素双向等价，包含所有自和 2a。",
+      "definitions": "每个属于 A+A 的自然数恰能写成两个 A 中元素的和。冻结目标直接检查这两个元素。",
+      "dependencies": "原刊第 117 页定理 1、2，冻结稿第 17、43 行，Target.lean 第 7 行及固定 Formal Conjectures 第 46–48 行。",
+      "hypotheses": "两项都来自同一可行集，平方自由条件排除可被任一素数平方整除的和。",
+      "nonvacuity": "{1} 的自和为 2 且合格，空集也满足全称条件。自和要求仍允许非空实例。",
+      "quantifiers": "原刊独立遍历同一集合中的 a 和 a′，因此全称量词覆盖相等及不同的元素。",
+      "scope_and_credit": "Erdős 与 Sárközy 的原刊先问 A+A，第 117 页末另问 A+B 交叉和的乘积极值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的 N=0 补全得到 f(0)=0。冻结定义给出 f(1)=1 和 f(2)=1，最终条件从 N≥2 的阈值起。",
+      "clause": "attained-maximum",
+      "conclusion": "some admissible set has size f(N) 的含义由取最大基数对应的存在见证 A 得到。",
+      "definitions": "基数集合以 A.card = k 定义。空集给出 0，区间含 N 个元素给出上界 N。",
+      "dependencies": "冻结稿第 17、43 行及 Target.lean 第 4–8 行。证明依据是有限集基数的单调性和自然数上确界。",
+      "hypotheses": "候选集合来自有限区间，故基数集合是非空有限集。它的自然数上确界属于该集合。",
+      "nonvacuity": "0 的见证始终存在。N≥1 时还有基数 1 的见证，可排除空族导致的偶然真。",
+      "quantifiers": "对给定 N 收集所有可行集的基数 k。由于取到最大值，统一约束每个 A 等价于约束 f(N)。",
+      "scope_and_credit": "原刊直接约束可行集合的基数，索引第 1109 题及固定 Lean 第 42–48 行采用同一最大值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可加大阈值使对数底数大于 1。Konyagin 的下界进一步排除 C≤2，保留较大固定指数的可能。",
+      "clause": "one-positive-real-exponent",
+      "conclusion": "冻结的 C 可以取任意正实数作为候选见证，同一个见证必须控制整个自然数尾部。",
+      "definitions": "原刊第二项印为 (log N)^c。冻结稿把该未指定的常数写成正实数 C。",
+      "dependencies": "原刊第 117 页式（2）后第二项，冻结稿第 9、39 行，Target.lean 第 9 行。",
+      "hypotheses": "当 N≥3 时 ln N>1。即使原刊未明写 c>0，若有固定实指数见证，增大到正实数仍可用。",
+      "nonvacuity": "一个给定 C 需要同时满足阈值之后的无穷多个 N。它不能由 N 或参与取最大值的集合决定。",
+      "quantifiers": "存在一个 C∈ℝ 且 C>0，其作用域覆盖阈值及全部充分大的 N，也统一覆盖所有可行集。",
+      "scope_and_credit": "Erdős 与 Sárközy 将此写为更强的猜想。前一项的每个正 ε 有各自阈值，二者由索引共同收录。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 时 ln N 为零，阈值使该点无关。N=2 的 ln 2 小于 1 且允许选更高阈值。",
+      "clause": "all-integers-on-a-tail",
+      "conclusion": "一次正例不足以确定原问。否证需要对每个正 C 与每个 N₀≥2 找到一个 N≥N₀ 使界失效。",
+      "definitions": "自然数尾部用 N₀≤N 表示。原刊的严格阈值 N>T 与非严格阈值 N≥T+1 等价。",
+      "dependencies": "冻结稿第 9、39 行及 Target.lean 第 10–11 行。固定 Formal Conjectures 上的 Big O 默认沿 atTop。",
+      "hypotheses": "可将阈值提高到至少 2，所以每次需要比较时 ln N 有正底数，实数幂有通常意义。",
+      "nonvacuity": "每个自然数阈值都包含自身和所有更大的整数，所得尾部包含无穷多个实际比较。",
+      "quantifiers": "选定正实数 C 后存在单个自然数 N₀≥2，所有 N≥N₀ 都要满足同一严格界。",
+      "scope_and_credit": "原刊第 117 页第一项明写 N>N₂(ε)，第二项承接最终增长比较并选用固定的对数指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定的 C 下不能直接消去任意常数 K。指数存在性允许使用 C+1，换对数底造成的常数也可吸收。",
+      "clause": "strict-natural-log-power-bound",
+      "conclusion": "从严格界得 Big O 可用常数 1。从 K·(ln N)^C 的最终界选指数 C+1，最终 ln N>K 即得严格界。",
+      "definitions": "冻结 Lean 将自然数最大基数和 N 转为实数，Real.log 是自然对数，Real.rpow 表示实指数幂。",
+      "dependencies": "冻结稿第 7、9、37、39 行，Target.lean 第 11 行，固定 Formal Conjectures 第 63–70 行。",
+      "hypotheses": "在自然数尾部，f(N) 非负且 ln N 为正，可将固定 Lean 的 Big O 范数界读成普通数值界。",
+      "nonvacuity": "达到最大基数使证明控制所有可行集，使否证在任意远的区间给出达到或超过界的实际集合。",
+      "quantifiers": "每个超过统一阈值的 N 都要求严格小于。否定该比较的单点条件是 f(N)≥(ln N)^C。",
+      "scope_and_credit": "原刊承接式（2）的严格小于号。固定 Formal Conjectures 的 polylog 声明含 sorry，Palomar 登记的是 1987 年上下界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a86aa37a02d31fe114aaf40977d6ad30b734b431fd9f90067be3eae9d8ac3c46",
+  "repository": "lean4human/L4H-20261214-233420-8AB0-SquarefreeSelfSumsetsHavePolylogarithmicSize",
+  "reviewer_operation": "site-review-VY2U8qed0XId__axV0dgdY065y4QPkVDCcAxWTOkPYQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErSa87 印刷第 117 页定理 2 控制 [1,N] 上每个 A 的全部 a+a′，含相同元素。取其可达到的最大基数，保留严格小于和最终量词，第二项 (log N)^c 的肯定或否定都可由这条闭命题验证。可把固定实指数增加到正数并提高阈值。每个正 ε 的次幂猜想及第 117–118 页的交叉和问题另有各自量词。冻结目标与原刊第二项双向等价。",
+  "source_digest": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e",
+  "target_id": "proposition"
+}
