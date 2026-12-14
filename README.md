@@ -1,3 +1,23 @@
+# Erdős–Sárközy polylogarithmic upper bound conjecture for sets with squarefree sums (Erdős Problem 1109)
+
+## Original statement
+
+Consider the bound
+
+$$f(N)<(\log N)^C.$$
+
+Does there exist a fixed real exponent $C>0$ and an integer threshold $N_0\ge2$ such that this bound holds for every integer $N\ge N_0$? Here $\log$ is the natural logarithm.
+
+## Source or original work
+
+Paul Erdős and András Sárközy, Acta Mathematica Hungarica 50 (1987). Printed p. 117, section 1, second proposed replacement for the upper bound in equation (2), a fixed power of the logarithm.
+
+## Definitions and assumptions
+
+For each positive integer $N$, take subsets $A\subseteq[1,N]\cap\mathbb{N}$ such that every element of $A+A=\{a+a'\mid a,a'\in A\}$ is squarefree. The condition includes the sums $2a$ for $a\in A$. Define $f(N)$ as the supremum of the possible cardinalities $|A|$. The empty set is admissible, and all admissible sets lie in a finite interval, so some admissible set has size $f(N)$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
