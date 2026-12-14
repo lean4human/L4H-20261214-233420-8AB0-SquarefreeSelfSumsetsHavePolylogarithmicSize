@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-233420-8AB0-SquarefreeSelfSumsetsHavePolylogarithmicSize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3205368d5a93061f9fe6ddebb9a72db244368a40a7943875ffadb645e16d2ee5",
+      "source": {
+        "revision": "68d46d821dad36051c00fcd618f304e13c8b9e64",
+        "path": "README.md",
+        "sha256": "8ab2d23023fa582c8b4d059caf6820cb3df34deabc0bc6bfa74fffa0d5534adc",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed p. 117, section 1, second proposed replacement for the upper bound in equation (2), a fixed power of the logarithm.",
+        "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved."
+      },
+      "reading": {
+        "en": {
+          "statement": "Consider the bound\n\n$$f(N)<(\\log N)^C.$$\n\nDoes there exist a fixed real exponent $C>0$ and an integer threshold $N_0\\ge2$ such that this bound holds for every integer $N\\ge N_0$? Here $\\log$ is the natural logarithm.",
+          "title": "Erdős–Sárközy polylogarithmic upper bound conjecture for sets with squarefree sums (Erdős Problem 1109)",
+          "value": "A fixed power of the logarithm would limit the growth of these extremal sets more strongly than every positive power of the interval length. The precise exponent and its uniformity determine what a proof or a counterexample must establish."
+        },
+        "zh": {
+          "statement": "考虑上界\n\n$$f(N)<(\\log N)^C.$$\n\n是否存在一个固定的实数指数 $C>0$ 和整数阈值 $N_0\\ge2$，使该上界对所有整数 $N\\ge N_0$ 成立？这里 $\\log$ 是自然对数。",
+          "title": "厄尔德什与萨尔科齐关于无平方因子和集的对数幂上界猜想（厄尔德什第 1109 题）",
+          "value": "固定的对数幂上界会比任意正幂上界更严地限制这类极值集合的增长。如此表述明确了证明或否证需要处理的指数统一性。"
+        }
+      }
+    }
+  }
 }
