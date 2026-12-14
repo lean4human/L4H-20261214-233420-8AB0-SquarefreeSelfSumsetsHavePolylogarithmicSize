@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3205368d5a93061f9fe6ddebb9a72db244368a40a7943875ffadb645e16d2ee5",
-      "source": {
-        "revision": "bbc9be944f3549da6a1a8a07ac58bab732dfa32c",
-        "path": "README.md",
-        "sha256": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy"
-        ],
-        "locator": "Printed p. 117, section 1, second proposed replacement for the upper bound in equation (2), a fixed power of the logarithm.",
-        "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved."
-      },
       "reading": {
         "en": {
           "statement": "Consider the bound\n\n$$f(N)<(\\log N)^C.$$\n\nDoes there exist a fixed real exponent $C>0$ and an integer threshold $N_0\\ge2$ such that this bound holds for every integer $N\\ge N_0$? Here $\\log$ is the natural logarithm.",
@@ -36,7 +23,44 @@
           "title": "厄尔德什与萨尔科齐关于无平方因子和集的对数幂上界猜想（厄尔德什第 1109 题）",
           "value": "固定的对数幂上界会比任意正幂上界更严地限制这类极值集合的增长。如此表述明确了证明或否证需要处理的指数统一性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空集给出基数零，{1} 在正长度时可行。自和 2+2=4 排除含 2 的集合。N≥2 的最终阈值保证 ln N 为正，必要时可再提高阈值。",
+        "correspondence": {
+          "conclusion": "存在固定正实数 C 和自然数 N₀≥2，使所有 N≥N₀ 满足 f(N)<(ln N)^C。",
+          "correspondence": "逐对检查与逐元素检查 A+A 等价。统一约束全部 A 与约束已达到的 f(N) 等价。固定 Lean 的 Big O 可用增加同一个指数吸收常数。",
+          "definitions": "正整数闭区间内有限子集的全部两两和均无平方因子。基数集合非空且有限，上确界由可行集达到。",
+          "hypotheses": "变量是区间长度 N 和可行有限集 A。每个和包含两项可相同的元素。最终域由 N₀≥2 决定。",
+          "reviewer": "site-review-VY2U8qed0XId__axV0dgdY065y4QPkVDCcAxWTOkPYQ",
+          "scope": "来源为 1987 年该段第二个猜想。核对题面及 Lean 的命题和否定方向，另记录第一个猜想与原刊的两集合问法。",
+          "source_statement": "ErSa87 印刷第 117 页第 1 节，式（2）后明确提出 N^ε 和 (log N)^c。本题对应后者。"
+        },
+        "dependencies": "直接读 ErSa87 第 117 页及第 118 页开头、冻结稿第 1–55 行和 Target.lean 第 1–13 行。用固定 Formal Conjectures 第 42–70 行比较表述，并用 KaTeX 0.19.1 核对同版两语公式。",
+        "domains": "源区间是 {1,…,N}。冻结 Lean 使用自然数、自然数有限集及实数幂，量词顺序为正实数 C、自然数 N₀、自然数 N。",
+        "evidence": {
+          "audit_sha256": "5592831da16b830ea6bd4c9f1cea5e50c54c9e659a9ec938b99a8c276f555abb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a86aa37a02d31fe114aaf40977d6ad30b734b431fd9f90067be3eae9d8ac3c46"
+        },
+        "nonvacuity": "每个 N 有达到最大基数的集合。每个阈值都有无穷多个待比较的 N。否证需要每个候选指数都有任意大的反例。",
+        "preparer": "site-publication-bbc9be944f3549da6a1a8a07ac58bab732dfa32c",
+        "reviewer": "site-review-VY2U8qed0XId__axV0dgdY065y4QPkVDCcAxWTOkPYQ",
+        "source_sha256": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e",
+        "target_digest": "3205368d5a93061f9fe6ddebb9a72db244368a40a7943875ffadb645e16d2ee5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed p. 117, section 1, second proposed replacement for the upper bound in equation (2), a fixed power of the logarithm.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved.",
+        "revision": "bbc9be944f3549da6a1a8a07ac58bab732dfa32c",
+        "sha256": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e"
+      },
+      "state": "ready",
+      "target_digest": "3205368d5a93061f9fe6ddebb9a72db244368a40a7943875ffadb645e16d2ee5"
     }
   }
 }

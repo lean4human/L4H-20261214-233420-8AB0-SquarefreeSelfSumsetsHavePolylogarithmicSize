@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, take subsets $A\\subseteq[1,N]\\cap\\mathbb{N}$",
+      "id": "integer-interval",
+      "lean_fragment": "∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A+A=\\{a+a'\\mid a,a'\\in A\\}$ 中每个元素都无平方因子的集合。条件包括每个 $a\\in A$ 的自和 $2a$。",
+      "id": "squarefree-self-sums",
+      "lean_fragment": "(∀ a ∈ A, ∀ a' ∈ A, Squarefree (a + a'))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f(N)$ as the supremum of the possible cardinalities $|A|$. The empty set is admissible, and all admissible sets lie in a finite interval, so some admissible set has size $f(N)$.",
+      "id": "attained-maximum",
+      "lean_fragment": "let f : ℕ → ℕ := fun N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (∀ a ∈ A, ∀ a' ∈ A, Squarefree (a + a')) ∧\n    A.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a fixed real exponent $C>0$",
+      "id": "one-positive-real-exponent",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "整数阈值 $N_0\\ge2$，使该上界对所有整数 $N\\ge N_0$ 成立",
+      "id": "all-integers-on-a-tail",
+      "lean_fragment": "∃ N₀ : ℕ, 2 ≤ N₀ ∧\n    ∀ N : ℕ, N₀ ≤ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f(N)<(\\log N)^C.$$\n\nDoes there exist a fixed real exponent $C>0$ and an integer threshold $N_0\\ge2$ such that this bound holds for every integer $N\\ge N_0$? Here $\\log$ is the natural logarithm.",
+      "id": "strict-natural-log-power-bound",
+      "lean_fragment": "(f N : ℝ) < Real.rpow (Real.log (N : ℝ)) C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bbc9be944f3549da6a1a8a07ac58bab732dfa32c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the second growth conjecture as a closed proposition. It uses an attained maximum and a single positive real exponent on the entire eventual range.",
+      "credit": "Paul Erdős and András Sárközy proposed the conjecture in 1987 and proved the original bounds. Sergei V. Konyagin improved those bounds in 2004. Skyler Niedzielski formalized the 1987 bounds in Palomar entry 000059, version 1.",
+      "motivation": "Erdős and Sárközy asked how fast the maximum size can grow for a set in which every sum of two elements is squarefree, allowing the two elements to coincide. A fixed power of the logarithm would improve the known power upper bound.",
+      "statement": "Consider the bound\n\n$$f(N)<(\\log N)^C.$$\n\nDoes there exist a fixed real exponent $C>0$ and an integer threshold $N_0\\ge2$ such that this bound holds for every integer $N\\ge N_0$? Here $\\log$ is the natural logarithm.",
+      "title": "Erdős–Sárközy polylogarithmic upper bound conjecture for sets with squarefree sums (Erdős Problem 1109)"
+    },
+    "zh": {
+      "contribution": "冻结目标把第二项增长猜想写成闭命题。它取可达到的最大基数，并用同一个正实数指数约束整个自然数尾部。",
+      "credit": "Paul Erdős 与 András Sárközy 于 1987 年提出猜想并证明原有上下界。Sergei V. Konyagin 于 2004 年改进两界。Skyler Niedzielski 在 Palomar 条目 000059 第 1 版中形式化了 1987 年的界。",
+      "motivation": "厄尔德什与萨尔科齐问，若集合中任取两个元素（允许相同）的和都无平方因子，这样的集合最大可随区间长度增长得多快。固定对数幂上界将改进已知的正幂上界。",
+      "statement": "考虑上界\n\n$$f(N)<(\\log N)^C.$$\n\n是否存在一个固定的实数指数 $C>0$ 和整数阈值 $N_0\\ge2$，使该上界对所有整数 $N\\ge N_0$ 成立？这里 $\\log$ 是自然对数。",
+      "title": "厄尔德什与萨尔科齐关于无平方因子和集的对数幂上界猜想（厄尔德什第 1109 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-233420-8AB0-SquarefreeSelfSumsetsHavePolylogarithmicSize",
+  "review_scope": {
+    "boundary_cases": "空集给出基数零，{1} 在正长度时可行。自和 2+2=4 排除含 2 的集合。N≥2 的最终阈值保证 ln N 为正，必要时可再提高阈值。",
+    "correspondence": {
+      "conclusion": "存在固定正实数 C 和自然数 N₀≥2，使所有 N≥N₀ 满足 f(N)<(ln N)^C。",
+      "correspondence": "逐对检查与逐元素检查 A+A 等价。统一约束全部 A 与约束已达到的 f(N) 等价。固定 Lean 的 Big O 可用增加同一个指数吸收常数。",
+      "definitions": "正整数闭区间内有限子集的全部两两和均无平方因子。基数集合非空且有限，上确界由可行集达到。",
+      "hypotheses": "变量是区间长度 N 和可行有限集 A。每个和包含两项可相同的元素。最终域由 N₀≥2 决定。",
+      "reviewer": "site-review-VY2U8qed0XId__axV0dgdY065y4QPkVDCcAxWTOkPYQ",
+      "scope": "来源为 1987 年该段第二个猜想。核对题面及 Lean 的命题和否定方向，另记录第一个猜想与原刊的两集合问法。",
+      "source_statement": "ErSa87 印刷第 117 页第 1 节，式（2）后明确提出 N^ε 和 (log N)^c。本题对应后者。"
+    },
+    "dependencies": "直接读 ErSa87 第 117 页及第 118 页开头、冻结稿第 1–55 行和 Target.lean 第 1–13 行。用固定 Formal Conjectures 第 42–70 行比较表述，并用 KaTeX 0.19.1 核对同版两语公式。",
+    "domains": "源区间是 {1,…,N}。冻结 Lean 使用自然数、自然数有限集及实数幂，量词顺序为正实数 C、自然数 N₀、自然数 N。",
+    "nonvacuity": "每个 N 有达到最大基数的集合。每个阈值都有无穷多个待比较的 N。否证需要每个候选指数都有任意大的反例。",
+    "preparer": "site-publication-bbc9be944f3549da6a1a8a07ac58bab732dfa32c",
+    "reviewer": "site-review-VY2U8qed0XId__axV0dgdY065y4QPkVDCcAxWTOkPYQ",
+    "source_sha256": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e",
+    "target_digest": "3205368d5a93061f9fe6ddebb9a72db244368a40a7943875ffadb645e16d2ee5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy"
+    ],
+    "locator": "Printed p. 117, section 1, second proposed replacement for the upper bound in equation (2), a fixed power of the logarithm.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved.",
+    "revision": "bbc9be944f3549da6a1a8a07ac58bab732dfa32c",
+    "sha256": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e"
+  },
+  "source_digest": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e",
+  "sources": {
+    "README.md": {
+      "sha256": "372a5ff9e726c62147c9d91fdda6b58c16bbe0ad446c0a40aecd590b5e1c8f0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ := fun N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (∀ a ∈ A, ∀ a' ∈ A, Squarefree (a + a')) ∧\n    A.card = k}\n∃ C : ℝ, 0 < C ∧\n  ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n    ∀ N : ℕ, N₀ ≤ N → (f N : ℝ) < Real.rpow (Real.log (N : ℝ)) C\n\n)\n",
+    "state": "preparing",
+    "target_digest": "3205368d5a93061f9fe6ddebb9a72db244368a40a7943875ffadb645e16d2ee5"
+  },
+  "target_id": "proposition"
+}
